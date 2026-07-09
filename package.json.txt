@@ -1,0 +1,13 @@
+
+{
+  "name": "price-candle-server",
+  "version": "1.0.0",
+  "description": "Servidor WebSocket para multiplicadores",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

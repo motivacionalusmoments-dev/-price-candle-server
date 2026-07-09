@@ -1,0 +1,21 @@
+const WebSocket = require("ws");
+const http = require("http");
+
+const PORT = process.env.PORT || 3000;
+const server = http.createServer();
+const wss = new WebSocket.Server({ server });
+
+wss.on("connection", (ws) => {
+  console.log("Cliente conectado");
+  ws.send(JSON.stringify({ type: "status", valor: "Conectado ao servidor" }));
+
+  // Exemplo: enviar multiplicadores a cada 5 segundos
+  setInterval(() => {
+    const valor = (Math.random() * 200).toFixed(2);
+    ws.send(JSON.stringify({ type: "multiplicador", valor }));
+  }, 5000);
+});
+
+server.listen(PORT, () => {
+  console.log(`Servidor rodando na porta ${PORT}`);
+});
